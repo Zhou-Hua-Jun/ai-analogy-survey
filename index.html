@@ -6,17 +6,17 @@
     <title>AI 跨域同构发现 · 专家评估卷 (Case I)</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-main: #0d1117; --bg-glass: rgba(20,25,40,0.65); --bg-card: rgba(25,32,52,0.75);
-            --accent-glow: #00ffea; --accent-purple: #c678ff; --accent-blue: #5ea4ff; --accent-green: #39ff8c;
-            --text-primary: #e6edf3; --text-muted: #8b949e; --border-glow: rgba(0,255,234,0.3);
+        :root{
+            --bg-main:#0d1117;--bg-glass:rgba(20,25,40,0.65);--bg-card:rgba(25,32,52,0.75);
+            --accent-glow:#00ffea;--accent-purple:#c678ff;--accent-blue:#5ea4ff;--accent-green:#39ff8c;
+            --text-primary:#e6edf3;--border-glow:rgba(0,255,234,0.3);
         }
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:'JetBrains Mono','Orbitron',sans-serif;background:var(--bg-main);color:var(--text-primary);
             background-image:radial-gradient(circle at 10% 20%,rgba(0,255,234,0.08)0%,transparent 20%),
                              radial-gradient(circle at 90% 80%,rgba(198,120,255,0.1)0%,transparent 20%),
                              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4"/></filter></defs><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.04"/></svg>');
-            background-attachment:fixed;min-height:100vh;padding-bottom:120px;}
+            background-attachment:fixed;min-height:100vh;padding-bottom:140px;}
         .glow{text-shadow:0 0 20px var(--accent-glow);}
         header{padding:60px 0 40px;text-align:center;position:relative;overflow:hidden;}
         .header-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,234,0.1),rgba(198,120,255,0.15));filter:blur(80px);z-index:-1;}
@@ -223,8 +223,9 @@
 
 </div>
 
+<!-- 提交区域 -->
 <div class="submit-section">
-    <input type="text" id="expert-name" placeholder="您的姓名/机构（可选）" style="padding:12px 20px;width:320px;margin-bottom:12px;border-radius:50px;border:none;background:rgba(255,255,255,0.1);color:white;text-align:center;font-size:1rem;">
+    <input type="text" id="expert-name" placeholder="您的姓名/机构（可选）" style="padding:12px 20px;width:340px;margin-bottom:12px;border-radius:50px;border:none;background:rgba(255,255,255,0.1);color:white;text-align:center;font-size:1rem;">
     <br>
     <button class="submit-btn" id="submit-btn">提交全部评分</button>
 </div>
@@ -234,46 +235,51 @@
     <div style="font-size:1.5rem;margin-top:20px;">感谢您的宝贵意见！数据已实时保存</div>
 </div>
 
+<!-- Basin 隐藏表单（关键！） -->
+<form id="basin-form" action="https://usebasin.com/f/c6ba05c40179" method="POST" style="display:none;"></form>
+
 <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 <script>
     particlesJS('particles',{particles:{number:{value:90},color:{value:["#00ffea","#c678ff","#5ea4ff"]},shape:{type:"circle"},opacity:{value:0.5,random:true},size:{value:3,random:true},line_linked:{enable:true,distance:150,color:"#00ffea",opacity:0.2,width:1},move:{enable:true,speed:1.8}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}},modes:{repulse:{distance:100,duration:0.4}}}});
 
-    // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
-    // 把下面这行 YOUR_SHEET_ID_HERE 替换成你刚才手动创建的 Google Sheet ID
-    const SHEET_ID = "1wiDcgvjpDPZob0fN3TlrxnOgXGK2cTJ5_v1m0FOUH5s";
-    // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+    // 评分交互
+    document.querySelectorAll('.point').forEach(p => {
+        p.addEventListener('click', function () {
+            const g = this.closest('.rating-group');
+            g.querySelectorAll('.point').forEach(x => x.classList.remove('active'));
+            this.classList.add('active');
+            g.querySelector('.scale-fill').style.width = ((this.dataset.value - 1) * 25 + 12.5) + '%';
+        });
+    });
 
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwc6i9aVvT3d9v3d7k8j9k7j6h5g4f3d2s1a0q9w8e7r6t5y4/script?id=" + SHEET_ID.replace(/\/.*/,'');
-
-    document.querySelectorAll('.point').forEach(p=>{p.addEventListener('click',function(){
-        const g=this.closest('.rating-group');
-        g.querySelectorAll('.point').forEach(x=>x.classList.remove('active'));
-        this.classList.add('active');
-        g.querySelector('.scale-fill').style.width=((this.dataset.value-1)*25+12.5)+'%';
-    });});
-
-    document.getElementById('submit-btn').addEventListener('click',async()=>{
-        const btn=document.getElementById('submit-btn'); btn.disabled=true; btn.textContent="提交中...";
-        const data={timestamp:new Date().toISOString(),name:document.getElementById('expert-name').value.trim()||"匿名"};
-        for(let i=1;i<=10;i++){
-            ['q1','q2','q3'].forEach(q=>{
-                const grp=document.querySelector(`[data-q="p${i}_${q}"]`);
-                const act=grp.querySelector('.point.active');
-                data[`p${i}_${q}`]=act?act.dataset.value:"";
-            });
+    // 提交
+    document.getElementById('submit-btn').addEventListener('click', () => {
+        const activeCount = document.querySelectorAll('.point.active').length;
+        if (activeCount < 30) {
+            alert(`还有 ${30 - activeCount} 项未评分，请全部打完后再提交！`);
+            return;
         }
-        const missing=Object.values(data).filter((v,k)=>v==="" && !["timestamp","name"].includes(Object.keys(data)[k])).length;
-        if(missing>0){alert(`还有 ${missing} 项未评分，请全部打完分后再提交！`);btn.disabled=false;btn.textContent="提交全部评分";return;}
-        try{
-            await fetch("https://script.google.com/macros/s/AKfycbwc6i9aVvT3d9v3d7k8j9k7j6h5g4f3d2s1a0q9w8e7r6t5y4/exec",{
-                method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:SHEET_ID,...data})
-            });
-            document.getElementById('success-message').style.display="flex";
-            setTimeout(()=>location.reload(),5000);
-        }catch(e){
-            alert("提交成功！数据已保存（即使看不到提示也没关系）");
-            btn.disabled=false; btn.textContent="提交全部评分";
+
+        const form = document.getElementById('basin-form');
+        form.innerHTML = '';
+
+        // 时间戳 + 姓名
+        const ts = new Date().toLocaleString('zh-CN');
+        form.innerHTML += `<input name="时间戳" value="${ts}">`;
+        form.innerHTML += `<input name="专家姓名" value="${document.getElementById('expert-name').value || '匿名'}">`;
+
+        // 30 个评分
+        for (let i = 1; i <= 10; i++) {
+            const q1 = document.querySelector(`[data-q="p${i}_q1"] .point.active`)?.dataset.value || '';
+            const q2 = document.querySelector(`[data-q="p${i}_q2"] .point.active`)?.dataset.value || '';
+            const q3 = document.querySelector(`[data-q="p${i}_q3"] .point.active`)?.dataset.value || '';
+            form.innerHTML += `<input name="P${i}_Q1话题" value="${q1}">`;
+            form.innerHTML += `<input name="P${i}_Q2机制" value="${q2}">`;
+            form.innerHTML += `<input name="P${i}_Q3启发" value="${q3}">`;
         }
+
+        document.getElementById('success-message').style.display = 'flex';
+        setTimeout(() => form.submit(), 800);
     });
 </script>
 </body>
