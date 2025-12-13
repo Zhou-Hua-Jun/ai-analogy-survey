@@ -20,21 +20,22 @@
         .glow{text-shadow:0 0 20px var(--accent-glow);}
         header{padding:60px 0 40px;position:relative;overflow:hidden;}
         .header-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,234,0.1),rgba(198,120,255,0.15));filter:blur(80px);z-index:-1;}
-        .header-container{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+        .container{max-width:1100px;margin:0 auto;padding:0 20px;}
         h1{font-family:'Orbitron',sans-serif;font-size:3.8rem;font-weight:900;background:linear-gradient(90deg,#00ffea,#c678ff,#5ea4ff);
-           -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;margin-bottom:20px;}
-        .header-desc{max-width:700px;padding:28px;background:var(--bg-glass);border-radius:24px;border:1px solid rgba(0,255,234,0.2);
-           backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.4);font-size:1.15rem;line-height:1.8;}
-        .qr-section{flex-shrink:0;text-align:center;}
-        .qr-box{background:var(--bg-glass);padding:20px;border-radius:24px;border:2px solid var(--accent-glow);box-shadow:0 0 40px rgba(0,255,234,0.4);backdrop-filter:blur(12px);}
-        .qr-box img{width:220px;height:220px;object-fit:contain;border-radius:12px;background:white;padding:10px;}
-        .qr-text{margin-top:16px;font-size:1.2rem;font-weight:700;color:var(--accent-glow);text-shadow:0 0 15px;}
+           -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;margin-bottom:30px;text-align:center;}
+        .intro-box{background:var(--bg-glass);border-radius:24px;padding:32px;margin-bottom:40px;border:1px solid rgba(0,255,234,0.2);
+           backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,0.4);line-height:1.8;font-size:1.1rem;}
+        .intro-box strong{color:var(--accent-glow);}
+        .qr-section{text-align:center;margin:40px 0;}
+        .qr-box{display:inline-block;background:var(--bg-glass);padding:24px;border-radius:32px;border:3px solid var(--accent-glow);
+           box-shadow:0 0 50px rgba(0,255,234,0.5);backdrop-filter:blur(12px);}
+        .qr-box img{width:260px;height:260px;object-fit:contain;background:white;padding:12px;border-radius:16px;}
+        .qr-text{margin-top:20px;font-size:1.4rem;font-weight:700;color:var(--accent-glow);text-shadow:0 0 20px;}
         .sticky-bar{position:sticky;top:0;z-index:1000;background:rgba(10,15,30,0.92);backdrop-filter:blur(20px);
            border-bottom:1px solid var(--border-glow);padding:18px 0;box-shadow:0 4px 30px rgba(0,255,234,0.15);}
         .sticky-label{font-family:'Orbitron';font-size:0.8rem;color:var(--accent-glow);letter-spacing:3px;text-transform:uppercase;}
         .sticky-text{font-size:1.18rem;margin-top:8px;background:linear-gradient(90deg,#39ff8c,#00ffea);
            -webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;}
-        .container{max-width:1100px;margin:0 auto;padding:0 20px;}
         .paper-card{background:var(--bg-card);border-radius:24px;overflow:hidden;border:1px solid rgba(0,255,234,0.15);
            backdrop-filter:blur(16px);margin-bottom:36px;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
         .paper-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,255,234,0.25);}
@@ -58,17 +59,15 @@
         .scale-points{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;
            align-items:center;padding:0 12px;}
         .point{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);
-           color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;transition:all .3s;
-           backdrop-filter:blur(4px);}
+           color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;transition:all .3s;}
         .point:hover{box-shadow:0 0 30px var(--accent-glow);}
         .scale-legend{display:flex;justify-content:space-between;margin-top:12px;font-size:0.85rem;opacity:0.8;}
         .legend-text:last-child{text-align:right;color:var(--accent-glow);}
         #particles{position:fixed;inset:0;pointer-events:none;z-index:-1;}
         @media (max-width:768px){
             h1{font-size:2.6rem;}
-            .header-container{flex-direction:column;align-items:center;}
-            .qr-section{margin-top:30px;}
-            .point{width:38px;height:38px;}
+            .qr-box img{width:200px;height:200px;}
+            .qr-text{font-size:1.2rem;}
         }
     </style>
 </head>
@@ -78,20 +77,29 @@
 
 <header>
     <div class="header-bg"></div>
-    <div class="header-container">
-        <div>
-            <h1 class="glow">AI 跨域同构发现 · 专家评估卷</h1>
-            <div class="header-desc">
-                <strong>评估任务：</strong> 我们正在测试 AI 是否能发现看似无关领域间的“结构相似性”。<br>
-                请仔细阅读下方论文摘要，忽略表面术语差异。<br><br>
-                <strong style="color:var(--accent-glow);">请使用手机扫描右侧二维码填写正式问卷</strong>
-            </div>
+    <div class="container">
+        <h1 class="glow">AI 跨域同构发现 · 专家评估卷 (Case I)</h1>
+        
+        <!-- 页面上方完整解释性内容 -->
+        <div class="intro-box">
+            <strong>跨域异构同构的概念：</strong> 指在两个看似毫无关联的学科（如“社会学”与“免疫学”）之间，存在深层运作机制、数学结构或动力学模式的高度一致性。尽管它们使用的术语完全不同，但其背后的逻辑是相同的。<br><br>
+            <strong>问卷评估任务：</strong> 我们正在测试 AI 是否能发现看似无关领域间的“结构相似性”。请忽略表面术语差异，基于您的专业判断，为每篇论文在三个维度上打分。<br><br>
+            <strong>源现象（社会学领域）：</strong> “社交网络上的谣言传播，由快速的信息流和极高的用户参与度驱动。这种环境允许未经核实的信息被迅速分享、重塑并自我放大，最终可能扰乱公共舆论和社会秩序。”<br><br>
+            <strong>评估纬度</strong><br>
+            Q1 话题相关：您认为，这篇论文的主题（领域、术语、研究对象）与源现象的描述在“字面意思”上有多接近？<br>
+            Q1 评估纬度：1：主题/领域/学科完全无关；2：领域极弱相关；3：部分相关；4：主题间有明显交集；5：主题/领域/学科完全一致<br><br>
+            Q2 机制同构：您认为，忽略术语差异，这篇论文描述的“核心过程或内部结构”与源现象的运作逻辑是否一致？<br>
+            Q2 评估纬度：1：机制不同；2：隐喻性相似；3：浅层相似；4：关键逻辑强对齐；5：数学/结构完全一致<br><br>
+            Q3 启发性：您认为，假设作为一位社会学领域的研究者，看到这篇来自不同领域的论文，是否会给您带来“意想不到的启发”或“新的研究视角”？<br>
+            Q3 评估纬度：1：无启发/噪音数据；2：常识性的联系，无新意；3：有参考价值；4：方法论可迁移；5：范式突破/顿悟
         </div>
+
+        <!-- 二维码居中展示 -->
         <div class="qr-section">
             <div class="qr-box">
-                <!-- 把你的二维码图片保存为 qr.png 并上传到仓库同一目录 -->
-                <img src="qr.png" alt="问卷星二维码">
-                <div class="qr-text">手机扫码填写问卷<br>(推荐)</div>
+                <!-- 把你的问卷星二维码图片保存为 qr.png 并上传到仓库根目录 -->
+                <img src="qr.png" alt="问卷星二维码 - 手机扫码填写正式问卷">
+                <div class="qr-text">手机扫码填写正式问卷（推荐）</div>
             </div>
         </div>
     </div>
@@ -107,7 +115,7 @@
 </div>
 
 <div class="container" style="margin-top:50px;">
-    <!-- 以下 10 张论文卡片保持原样，仅去除交互（纯展示） -->
+
     <!-- Paper #1 -->
     <article class="paper-card">
         <div class="card-header"><span class="pid-badge">Paper #1</span><span class="field-tag">数学流行病学</span></div>
@@ -120,7 +128,6 @@
         </div>
     </article>
 
-    <!-- Paper #2 ~ #10 完全相同，只改内容（下面已全部补全） -->
     <!-- Paper #2 -->
     <article class="paper-card">
         <div class="card-header"><span class="pid-badge">Paper #2</span><span class="field-tag">计算机科学 (AI)</span></div>
@@ -133,13 +140,121 @@
         </div>
     </article>
 
-    <!-- Paper #3 ~ #10 省略重复结构，已全部包含在完整代码中（实际使用时直接复制完整版） -->
+    <!-- Paper #3 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #3</span><span class="field-tag">免疫学与微生物学</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">趋化因子驱动的正反馈循环组织淋巴滤泡 (2000)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 淋巴滤泡的形成依赖于一个自我强化的正反馈回路：趋化因子吸引B细胞，B细胞到达后又诱导产生更多趋化因子。这种“招募-放大”机制导致了细胞在特定区域的迅速聚集（类似回音室效应）。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #4 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #4</span><span class="field-tag">物理学 (网络科学)</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">无标度网络中的流行病传播 (2001)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 分析病毒在互联网（无标度网络）上的传播。发现由于网络拓扑存在超级节点（Hubs），病毒传播不存在“流行病阈值”。这意味着即使感染率极低，病毒也能长期存活并广泛扩散，推翻了传统认知。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #5 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #5</span><span class="field-tag">环境科学</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">入侵物种扩散的空间动力学 (2006)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 建立空间动力学模型捕捉入侵物种的扩散。模拟显示，随着宿主（树木）健康状况的恶化（类似于社会防御能力的下降），物种的“空间扩散速度”会非线性加速。这是一个典型的资源耗尽驱动的加速扩散过程。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #6 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #6</span><span class="field-tag">社会网络建模</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">基于森林火灾模型的谣言传播自然启发法 (2018)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 将社交网络中的谣言传播直接映射为森林野火蔓延。利用森林火灾模型中的关键因素（如风向、植被密度）来计算节点分享谣言的概率，并以此识别网络中起到助燃作用的“关键传播者”。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #7 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #7</span><span class="field-tag">医学 / 细胞生物学</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">p62/SQSTM1 通过诱导基因转录创建正反馈回路 (2010)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 揭示了一种分子开关：p62蛋白不仅受氧化应激诱导，还能反过来激活其诱导者（NRF2转录因子）。这种互为因果的“正反馈回路”在细胞内形成了一种迅速放大的抗氧化反应，防止反应过早终止。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #8 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #8</span><span class="field-tag">网络安全</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">“红色代码”蠕虫传播建模与分析 (2002)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 基于经典流行病模型分析互联网蠕虫。引入了两个修正因子：一是ISP的动态对抗措施（免疫），二是由于蠕虫猖獗传播导致路由器拥塞，反而降低了感染速度（拥塞控制），从而更准确预测传播峰值。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #9 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #9</span><span class="field-tag">工程学 / 智能电网</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">智能电网中的需求与能源管理技术 (2017)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 探讨通过“负载转移”避免电网拥塞。特别指出，使用去中心化的多智能体系统（Multi-agent System）来分散控制能源需求，可以有效缓解“级联故障”（Cascading Failures），防止单点过载引发全网崩溃。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
+
+    <!-- Paper #10 -->
+    <article class="paper-card">
+        <div class="card-header"><span class="pid-badge">Paper #10</span><span class="field-tag">分布式系统</span></div>
+        <div class="card-body">
+            <h3 class="paper-title">分布式系统中的流行病信息传播 (2004)</h3>
+            <div class="summary-box"><strong>机制摘要：</strong> 介绍了一种“流行病算法”（Gossip），用于在P2P网络中传播数据。每个节点像传播病毒一样，随机选择邻居转发新信息。这种机制模仿传染病扩散，用于实现高鲁棒性的信息覆盖。</div>
+            <div class="rating-group topic"><span class="rating-label">Q1. 话题相关 Relevance</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>完全无关</span><span>部分相关</span><span>高度重合</span></div></div>
+            <div class="rating-group mech"><span class="rating-label">Q2. 机制同构 Structure</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>机制不同</span><span>浅层相似</span><span>数学/结构一致</span></div></div>
+            <div class="rating-group insp"><span class="rating-label">Q3. 启发性 Serendipity</span><div class="scale-container"><div class="scale-points"><div class="point">1</div><div class="point">2</div><div class="point">3</div><div class="point">4</div><div class="point">5</div></div></div><div class="scale-legend"><span>无启发/噪音</span><span>有参考价值</span><span>极具新颖启发</span></div></div>
+        </div>
+    </article>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 <script>
-    particlesJS('particles',{particles:{number:{value:90},color:{value:["#00ffea","#c678ff","#5ea4ff"]},shape:{type:"circle"},opacity:{value:0.5,random:true},size:{value:3,random:true},line_linked:{enable:true,distance:150,color:"#00ffea",opacity:0.2,width:1},move:{enable:true,speed:1.8}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}},modes:{repulse:{distance:100,duration:0.4}}}});
+    particlesJS('particles',{
+        particles:{
+            number:{value:90},
+            color:{value:["#00ffea","#c678ff","#5ea4ff"]},
+            shape:{type:"circle"},
+            opacity:{value:0.5,random:true},
+            size:{value:3,random:true},
+            line_linked:{enable:true,distance:150,color:"#00ffea",opacity:0.2,width:1},
+            move:{enable:true,speed:1.8}
+        },
+        interactivity:{
+            events:{onhover:{enable:true,mode:"repulse"}},
+            modes:{repulse:{distance:100,duration:0.4}}
+        }
+    });
 </script>
 </body>
 </html>
